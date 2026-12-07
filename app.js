@@ -23,3 +23,18 @@ $("accountForm").addEventListener("submit",e=>{e.preventDefault();const name=$("
 $("editForm").addEventListener("submit",e=>{e.preventDefault();const a=accounts.find(x=>x.id===$("editId").value),points=Number($("editPoints").value);if(!a||!Number.isSafeInteger(points)||points<0)return;a.points=points;a.updatedAt=new Date().toISOString();save();render();log("Points actualisés : "+a.name+" ("+fmt(points)+")");$("editDialog").close()});
 $("today").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 $("goalValue").textContent="13 000";seedTasks();render();
+
+/* Bots assistants locaux : ils gèrent le planning, jamais les actions Rewards elles-mêmes. */
+const botDefinitions=[
+{id:"planner",name:"Bot Planificateur",desc:"Prépare la checklist quotidienne si elle est vide.",run:()=>{if(!currentTasks().length){seedTasks();renderTasks();return "Checklist quotidienne préparée."}return "Checklist vérifiée : "+currentTasks().length+" tâche(s)."}},
+{id:"watcher",name:"Bot de Surveillance",desc:"Repère les tâches encore en attente sans les cocher.",run:()=>{const pending=currentTasks().filter(t=>!t.done).length;return pending?pending+" tâche(s) encore à faire.":"Toutes les tâches de la checklist sont terminées."}},
+{id:"goal",name:"Bot Objectif",desc:"Calcule la progression vers l’objectif de 13 000 points.",run:()=>{const total=accounts.reduce((s,a)=>s+Number(a.points||0),0);return "Progression : "+fmt(total)+" / 13 000 points ("+Math.min(100,Math.round(total/13000*100))+" %)."}}
+];
+const botState={planner:false,watcher:false,goal:false};
+let botTimer=null;
+function botMessage(message){$("botLog").textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+" — "+message}
+function runBot(id){const bot=botDefinitions.find(b=>b.id===id);if(!bot)return;botMessage(bot.name+" : "+bot.run())}
+function renderBots(){const grid=$("botGrid");if(!grid)return;grid.replaceChildren();botDefinitions.forEach(bot=>{const card=document.createElement("article");card.className="bot-card";const title=document.createElement("strong");title.textContent=bot.name;const desc=document.createElement("p");desc.textContent=bot.desc;const state=document.createElement("div");state.className="bot-state"+(botState[bot.id]?" running":"");state.textContent=botState[bot.id]?"● Actif pendant que le site est ouvert":"○ En pause";const btn=document.createElement("button");btn.className=botState[bot.id]?"secondary-btn":"primary-btn";btn.textContent=botState[bot.id]?"Arrêter":"Démarrer";btn.addEventListener("click",()=>{botState[bot.id]=!botState[bot.id];if(botState[bot.id])runBot(bot.id);else botMessage(bot.name+" mis en pause.");syncBotTimer();renderBots()});const once=document.createElement("button");once.className="small-btn";once.style.marginLeft="7px";once.textContent="Exécuter une fois";once.addEventListener("click",()=>runBot(bot.id));card.append(title,desc,state,btn,once);grid.append(card)})}
+function syncBotTimer(){if(botTimer){clearInterval(botTimer);botTimer=null}if(Object.values(botState).some(Boolean)){botTimer=setInterval(()=>{botDefinitions.filter(b=>botState[b.id]).forEach(b=>runBot(b.id))},30000)}}
+$("startAllBots")?.addEventListener("click",()=>{const start= !Object.values(botState).every(Boolean);botDefinitions.forEach(b=>botState[b.id]=start);if(start)botDefinitions.forEach(b=>runBot(b.id));else botMessage("Tous les bots sont en pause.");syncBotTimer();renderBots()});
+renderBots();
