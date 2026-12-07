@@ -1,83 +1,25 @@
-const STORAGE_KEY = "vg-rewards-manager-v1";
-const $ = (id) => document.getElementById(id);
-let accounts = loadAccounts();
-let historyItems = [];
-
-function loadAccounts() {
-  try {
-    const value = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    return Array.isArray(value) ? value : [];
-  } catch { return []; }
-}
-function persist() { localStorage.setItem(STORAGE_KEY, JSON.stringify(accounts)); }
-function formatPoints(value) { return Number(value || 0).toLocaleString("fr-FR"); }
-function dateLabel(value) {
-  return new Date(value).toLocaleString("fr-FR", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" });
-}
-function addHistory(message) {
-  historyItems.unshift({ message, date: new Date() });
-  historyItems = historyItems.slice(0, 8);
-  renderHistory();
-}
-function render() {
-  $("totalPoints").textContent = formatPoints(accounts.reduce((sum, account) => sum + Number(account.points), 0));
-  $("accountCount").textContent = accounts.length;
-  const target = 13000;
-  const total = accounts.reduce((sum, account) => sum + Number(account.points), 0);
-  $("goalProgress").textContent = Math.min(100, Math.round(total / target * 100)) + " % de l'objectif cumulé";
-  $("accountRows").innerHTML = "";
-  if (!accounts.length) {
-    $("accountRows").innerHTML = '<tr class="empty-row"><td colspan="4">Aucun compte pour le moment. Ajoutez votre premier compte.</td></tr>';
-  } else {
-    accounts.forEach(account => {
-      const row = document.createElement("tr");
-      const name = document.createElement("td"); name.className = "account-name"; name.textContent = account.name;
-      const points = document.createElement("td"); points.className = "points"; points.textContent = formatPoints(account.points);
-      const updated = document.createElement("td"); updated.textContent = dateLabel(account.updatedAt);
-      const actions = document.createElement("td"); actions.className = "row-actions";
-      const edit = document.createElement("button"); edit.className = "small-btn"; edit.textContent = "Modifier"; edit.addEventListener("click", () => openEdit(account.id));
-      const remove = document.createElement("button"); remove.className = "small-btn delete"; remove.textContent = "Supprimer"; remove.addEventListener("click", () => deleteAccount(account.id));
-      actions.append(edit, remove); row.append(name, points, updated, actions); $("accountRows").append(row);
-    });
-  }
-}
-function renderHistory() {
-  $("historyRows").innerHTML = "";
-  if (!historyItems.length) {
-    const empty = document.createElement("p"); empty.className = "empty-history"; empty.textContent = "Vos modifications apparaîtront ici."; $("historyRows").append(empty); return;
-  }
-  historyItems.forEach(item => {
-    const row = document.createElement("div"); row.className = "history-item";
-    const message = document.createElement("span"); message.textContent = item.message;
-    const date = document.createElement("span"); date.textContent = dateLabel(item.date);
-    row.append(message, date); $("historyRows").append(row);
-  });
-}
-function openEdit(id) {
-  const account = accounts.find(item => item.id === id); if (!account) return;
-  $("editId").value = id; $("editPoints").value = account.points; $("editDialog").showModal();
-}
-function deleteAccount(id) {
-  const account = accounts.find(item => item.id === id); if (!account) return;
-  if (!confirm("Supprimer le suivi de « " + account.name + " » sur cet appareil ?")) return;
-  accounts = accounts.filter(item => item.id !== id); persist(); render(); addHistory("Compte supprimé : " + account.name);
-}
-$("addAccountBtn").addEventListener("click", () => { $("accountForm").reset(); $("accountPoints").value = "0"; $("accountDialog").showModal(); });
-$("accountForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const name = $("accountName").value.trim();
-  const points = Number($("accountPoints").value);
-  if (!name || !Number.isSafeInteger(points) || points < 0) return;
-  accounts.push({ id: crypto.randomUUID(), name, points, updatedAt: new Date().toISOString() });
-  persist(); render(); addHistory("Compte ajouté : " + name); $("accountDialog").close(); $("accountForm").reset();
-});
-$("editForm").addEventListener("submit", event => {
-  event.preventDefault();
-  const account = accounts.find(item => item.id === $("editId").value);
-  const points = Number($("editPoints").value);
-  if (!account || !Number.isSafeInteger(points) || points < 0) return;
-  account.points = points; account.updatedAt = new Date().toISOString();
-  persist(); render(); addHistory("Points mis à jour : " + account.name + " (" + formatPoints(points) + ")"); $("editDialog").close();
-});
-$("today").textContent = new Date().toLocaleDateString("fr-FR", { weekday:"long", day:"numeric", month:"long", year:"numeric" });
-render();
+const ACCOUNT_KEY="vg-rewards-manager-v1", TASK_KEY="vg-rewards-tasks-v2", HISTORY_KEY="vg-rewards-history-v2";
+const $=id=>document.getElementById(id);
+let accounts=read(ACCOUNT_KEY,[]), tasks=read(TASK_KEY,[]), historyItems=read(HISTORY_KEY,[]);
+function read(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return v??fallback}catch{return fallback}}
+function save(){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(accounts));localStorage.setItem(TASK_KEY,JSON.stringify(tasks));localStorage.setItem(HISTORY_KEY,JSON.stringify(historyItems))}
+function fmt(n){return Number(n||0).toLocaleString("fr-FR")}
+function stamp(v){return new Date(v).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function log(message){historyItems.unshift({message,date:new Date().toISOString()});historyItems=historyItems.slice(0,12);save();renderHistory()}
+function seedTasks(){if(tasks.some(t=>t.day===todayKey()))return;tasks=[{id:crypto.randomUUID(),day:todayKey(),name:"Ouvrir Microsoft Rewards et consulter les nouveautés",note:"Sur le site officiel",done:false},{id:crypto.randomUUID(),day:todayKey(),name:"Vérifier les activités et quêtes disponibles",note:"Faire uniquement les activités proposées",done:false},{id:crypto.randomUUID(),day:todayKey(),name:"Mettre à jour le total de points dans VG Rewards Manager",note:"Saisie manuelle",done:false}];save()}
+function currentTasks(){return tasks.filter(t=>t.day===todayKey())}
+function renderTasks(){const list=$("taskList");list.replaceChildren();const todays=currentTasks();if(!todays.length){const p=document.createElement("p");p.className="empty-history";p.textContent="Aucune tâche prévue. Ajoute ta première tâche.";list.append(p)}
+todays.forEach(t=>{const row=document.createElement("div");row.className="task-row"+(t.done?" completed":"");const check=document.createElement("input");check.type="checkbox";check.checked=!!t.done;check.setAttribute("aria-label","Terminer "+t.name);check.addEventListener("change",()=>{t.done=check.checked;save();render();log((t.done?"Tâche terminée : ":"Tâche rouverte : ")+t.name)});const body=document.createElement("div");body.className="task-copy";const title=document.createElement("strong");title.textContent=t.name;body.append(title);if(t.note){const note=document.createElement("small");note.textContent=t.note;body.append(note)}const del=document.createElement("button");del.className="small-btn delete";del.textContent="Supprimer";del.addEventListener("click",()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render();log("Tâche supprimée : "+t.name)});row.append(check,body,del);list.append(row)});
+const done=todays.filter(t=>t.done).length;$("taskCount").textContent=done+" / "+todays.length;$("taskDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+function renderAccounts(){const body=$("accountRows");body.replaceChildren();if(!accounts.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.className="empty-row";td.textContent="Aucun profil suivi. Ajoute un profil pour commencer.";tr.append(td);body.append(tr)}accounts.forEach(a=>{const tr=document.createElement("tr");const n=document.createElement("td");n.className="account-name";n.textContent=a.name;const p=document.createElement("td");p.className="points";p.textContent=fmt(a.points);const d=document.createElement("td");d.textContent=stamp(a.updatedAt);const actions=document.createElement("td");actions.className="row-actions";const edit=document.createElement("button");edit.className="small-btn";edit.textContent="Modifier";edit.addEventListener("click",()=>{$("editId").value=a.id;$("editPoints").value=a.points;$("editDialog").showModal()});const del=document.createElement("button");del.className="small-btn delete";del.textContent="Supprimer";del.addEventListener("click",()=>{if(confirm("Supprimer le suivi de « "+a.name+" » sur cet appareil ?")){accounts=accounts.filter(x=>x.id!==a.id);save();render();log("Profil supprimé : "+a.name)}});actions.append(edit,del);tr.append(n,p,d,actions);body.append(tr)})}
+function renderHistory(){const el=$("historyRows");el.replaceChildren();if(!historyItems.length){const p=document.createElement("p");p.className="empty-history";p.textContent="Tes actions apparaîtront ici.";el.append(p);return}historyItems.slice(0,8).forEach(h=>{const row=document.createElement("div");row.className="history-item";const m=document.createElement("span");m.textContent=h.message;const d=document.createElement("span");d.textContent=stamp(h.date);row.append(m,d);el.append(row)})}
+function render(){const total=accounts.reduce((s,a)=>s+Number(a.points||0),0);$("totalPoints").textContent=fmt(total);$("goalProgress").textContent=Math.min(100,Math.round(total/13000*100))+" % de l'objectif cumulé";renderTasks();renderAccounts();renderHistory()}
+$("addTaskBtn").addEventListener("click",()=>{$("taskForm").reset();$("taskDialog").showModal()});
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();const name=$("taskName").value.trim();if(!name)return;tasks.push({id:crypto.randomUUID(),day:todayKey(),name,note:$("taskNote").value.trim(),done:false});save();render();log("Nouvelle tâche : "+name);$("taskDialog").close()});
+$("resetTasksBtn").addEventListener("click",()=>{if(!confirm("Recréer la checklist du jour ? Les tâches actuelles de ce jour seront remplacées."))return;tasks=tasks.filter(t=>t.day!==todayKey());seedTasks();render();log("Checklist du jour réinitialisée")});
+$("addAccountBtn").addEventListener("click",()=>{$("accountForm").reset();$("accountPoints").value="0";$("accountDialog").showModal()});
+$("accountForm").addEventListener("submit",e=>{e.preventDefault();const name=$("accountName").value.trim(),points=Number($("accountPoints").value);if(!name||!Number.isSafeInteger(points)||points<0)return;accounts.push({id:crypto.randomUUID(),name,points,updatedAt:new Date().toISOString()});save();render();log("Profil ajouté : "+name);$("accountDialog").close()});
+$("editForm").addEventListener("submit",e=>{e.preventDefault();const a=accounts.find(x=>x.id===$("editId").value),points=Number($("editPoints").value);if(!a||!Number.isSafeInteger(points)||points<0)return;a.points=points;a.updatedAt=new Date().toISOString();save();render();log("Points actualisés : "+a.name+" ("+fmt(points)+")");$("editDialog").close()});
+$("today").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("goalValue").textContent="13 000";seedTasks();render();
