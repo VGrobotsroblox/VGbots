@@ -11,74 +11,42 @@
 <body>
   <div class="shell">
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="VG Rewards Manager">
-        <span class="brand-mark">VG</span>
-        <span><strong>VG Rewards</strong><small>MANAGER</small></span>
-      </a>
+      <a class="brand" href="#dashboard"><span class="brand-mark">VG</span><span><strong>VG Rewards</strong><small>MANAGER</small></span></a>
       <div class="nav-label">ESPACE PERSONNEL</div>
       <nav>
-        <a class="nav-link active" href="#dashboard"><span>▦</span> Tableau de bord</a>
-        <a class="nav-link" href="#accounts"><span>◎</span> Mes comptes</a>
-        <a class="nav-link" href="#history"><span>◷</span> Historique</a>
+        <a class="nav-link active" href="#dashboard">▦ Tableau de bord</a>
+        <a class="nav-link" href="#tasks">☑ Quêtes & tâches</a>
+        <a class="nav-link" href="#accounts">◎ Mes comptes</a>
+        <a class="nav-link" href="#history">◷ Historique</a>
       </nav>
-      <div class="sidebar-note">
-        <span class="status-dot"></span>
-        <div><strong>Suivi manuel</strong><small>Synchronisation désactivée</small></div>
-      </div>
-      <div class="sidebar-foot">VG REWARDS MANAGER <span>v1.0</span></div>
+      <div class="sidebar-note"><span class="status-dot"></span><div><strong>Assistant prêt</strong><small>Suivi local activé</small></div></div>
+      <div class="sidebar-foot">VG REWARDS MANAGER <span>v2.0</span></div>
     </aside>
-
     <main class="main" id="dashboard">
-      <header class="topbar">
-        <div><div class="eyebrow">VOTRE ESPACE</div><h1>Tableau de bord</h1></div>
-        <div class="top-actions"><span class="today" id="today"></span><span class="avatar">VG</span></div>
-      </header>
-
-      <section class="welcome">
-        <div><div class="eyebrow purple">CENTRE DE CONTRÔLE</div><h2>Bienvenue sur <span>VG Rewards.</span></h2>
-          <p>Suivez vos points et vos comptes autorisés depuis un seul endroit.</p></div>
-        <div class="welcome-icon">✦</div>
-      </section>
-
+      <header class="topbar"><div><div class="eyebrow">VOTRE ESPACE</div><h1>Centre de contrôle</h1></div><div class="top-actions"><span class="today" id="today"></span><span class="avatar">VG</span></div></header>
+      <section class="welcome"><div><div class="eyebrow purple">VG REWARDS ASSISTANT</div><h2>Organise tes tâches. <span>Garde le cap.</span></h2><p>Un assistant pour planifier les quêtes, suivre les points et ne rien oublier.</p></div><div class="welcome-icon">✦</div></section>
       <section class="stats-grid" aria-label="Statistiques">
-        <article class="stat-card"><div class="stat-top"><span>POINTS AU TOTAL</span><span class="stat-icon">✧</span></div><strong id="totalPoints">0</strong><small>Tous les comptes suivis</small></article>
-        <article class="stat-card"><div class="stat-top"><span>COMPTES SUIVIS</span><span class="stat-icon">◎</span></div><strong id="accountCount">0</strong><small>Comptes ajoutés manuellement</small></article>
-        <article class="stat-card"><div class="stat-top"><span>OBJECTIF</span><span class="stat-icon">◈</span></div><strong id="goalValue">13 000</strong><small id="goalProgress">Définissez votre progression</small></article>
+        <article class="stat-card"><div class="stat-top"><span>POINTS SUIVIS</span><span class="stat-icon">✧</span></div><strong id="totalPoints">0</strong><small>Total des comptes suivis</small></article>
+        <article class="stat-card"><div class="stat-top"><span>TÂCHES DU JOUR</span><span class="stat-icon">☑</span></div><strong id="taskCount">0 / 0</strong><small>Progression de ta checklist</small></article>
+        <article class="stat-card"><div class="stat-top"><span>OBJECTIF</span><span class="stat-icon">◈</span></div><strong id="goalValue">13 000</strong><small id="goalProgress">0 % de l'objectif cumulé</small></article>
       </section>
-
+      <section class="panel" id="tasks">
+        <div class="panel-heading"><div><div class="eyebrow">PLANIFICATEUR QUOTIDIEN</div><h2>Quêtes & tâches</h2></div><button class="primary-btn" id="addTaskBtn">＋ Ajouter une tâche</button></div>
+        <div class="task-tools"><span id="taskDate"></span><button class="small-btn" id="resetTasksBtn">Réinitialiser la checklist du jour</button></div>
+        <div class="notice"><span>ⓘ</span><p>Cette checklist t'aide à suivre tes actions. Elle ne lance pas de recherches ou de clics automatiques et ne génère pas artificiellement de points.</p></div>
+        <div id="taskList" class="task-list"></div>
+        <div class="task-footer"><a class="primary-btn link-btn" href="https://rewards.microsoft.com/" target="_blank" rel="noopener noreferrer">Ouvrir Microsoft Rewards ↗</a><span>Tu effectues les activités toi-même sur le site officiel.</span></div>
+      </section>
       <section class="panel" id="accounts">
-        <div class="panel-heading"><div><div class="eyebrow">GESTION</div><h2>Mes comptes</h2></div><button class="primary-btn" id="addAccountBtn">＋ Ajouter un compte</button></div>
-        <div class="notice"><span>ⓘ</span><p>Ajoutez uniquement des comptes que vous êtes autorisé à gérer. N'entrez jamais de mot de passe ni de code de connexion ici. Les points sont saisis manuellement.</p></div>
-        <div class="table-wrap">
-          <table><thead><tr><th>NOM DU COMPTE</th><th>POINTS</th><th>DERNIÈRE MISE À JOUR</th><th></th></tr></thead>
-          <tbody id="accountRows"><tr class="empty-row"><td colspan="4">Aucun compte pour le moment. Ajoutez votre premier compte.</td></tr></tbody></table>
-        </div>
+        <div class="panel-heading"><div><div class="eyebrow">SUIVI DES POINTS</div><h2>Mes comptes</h2></div><button class="primary-btn" id="addAccountBtn">＋ Ajouter un compte</button></div>
+        <div class="notice"><span>ⓘ</span><p>Ajoute uniquement des profils que tu es autorisé à gérer. Ne saisis jamais de mot de passe, code de connexion, cookie ou jeton Microsoft. Les points sont mis à jour manuellement.</p></div>
+        <div class="table-wrap"><table><thead><tr><th>NOM DU PROFIL</th><th>POINTS</th><th>DERNIÈRE MISE À JOUR</th><th></th></tr></thead><tbody id="accountRows"></tbody></table></div>
       </section>
-
-      <section class="panel history-panel" id="history">
-        <div class="panel-heading"><div><div class="eyebrow">ACTIVITÉ</div><h2>Historique récent</h2></div></div>
-        <div id="historyRows" class="history-list"><p class="empty-history">Vos modifications apparaîtront ici.</p></div>
-      </section>
-      <footer>VG Rewards Manager <span>•</span> Outil personnel de suivi manuel, non affilié à Microsoft.</footer>
+      <section class="panel history-panel" id="history"><div class="panel-heading"><div><div class="eyebrow">ACTIVITÉ</div><h2>Historique récent</h2></div></div><div id="historyRows" class="history-list"></div></section>
+      <footer>VG Rewards Manager <span>•</span> Assistant personnel indépendant, non affilié à Microsoft.</footer>
     </main>
   </div>
-
-  <dialog id="accountDialog">
-    <form method="dialog" id="accountForm">
-      <div class="dialog-head"><div><div class="eyebrow">NOUVEAU PROFIL</div><h2>Ajouter un compte</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div>
-      <label for="accountName">Nom ou pseudonyme</label><input id="accountName" maxlength="40" placeholder="Ex. Compte principal" required>
-      <label for="accountPoints">Nombre de points actuel</label><input id="accountPoints" type="number" min="0" max="100000000" value="0" required>
-      <p class="form-help">Ne saisissez aucune adresse e-mail, aucun mot de passe ni code de sécurité.</p>
-      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Annuler</button><button class="primary-btn" id="saveAccountBtn" value="default">Enregistrer</button></div>
-    </form>
-  </dialog>
-  <dialog id="editDialog">
-    <form method="dialog" id="editForm">
-      <div class="dialog-head"><div><div class="eyebrow">MISE À JOUR</div><h2>Modifier les points</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div>
-      <input id="editId" type="hidden">
-      <label for="editPoints">Nouveau total de points</label><input id="editPoints" type="number" min="0" max="100000000" required>
-      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Annuler</button><button class="primary-btn" id="saveEditBtn" value="default">Mettre à jour</button></div>
-    </form>
-  </dialog>
-</body>
-</html>
+  <dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><div><div class="eyebrow">PLANIFICATEUR</div><h2>Nouvelle tâche</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><label for="taskName">Nom de la tâche</label><input id="taskName" maxlength="90" placeholder="Ex. Vérifier les quêtes disponibles" required><label for="taskNote">Note (facultative)</label><input id="taskNote" maxlength="120" placeholder="Ex. À faire après les cours"><div class="dialog-actions"><button class="secondary-btn" value="cancel">Annuler</button><button class="primary-btn" id="saveTaskBtn" value="default">Ajouter</button></div></form></dialog>
+  <dialog id="accountDialog"><form method="dialog" id="accountForm"><div class="dialog-head"><div><div class="eyebrow">NOUVEAU PROFIL</div><h2>Ajouter un compte</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><label for="accountName">Nom ou pseudonyme</label><input id="accountName" maxlength="40" placeholder="Ex. Profil principal" required><label for="accountPoints">Nombre de points actuel</label><input id="accountPoints" type="number" min="0" max="100000000" value="0" required><p class="form-help">Aucune adresse e-mail ni information de connexion.</p><div class="dialog-actions"><button class="secondary-btn" value="cancel">Annuler</button><button class="primary-btn" id="saveAccountBtn" value="default">Enregistrer</button></div></form></dialog>
+  <dialog id="editDialog"><form method="dialog" id="editForm"><div class="dialog-head"><div><div class="eyebrow">MISE À JOUR</div><h2>Modifier les points</h2></div><button class="close-btn" value="cancel" aria-label="Fermer">×</button></div><input id="editId" type="hidden"><label for="editPoints">Nouveau total de points</label><input id="editPoints" type="number" min="0" max="100000000" required><div class="dialog-actions"><button class="secondary-btn" value="cancel">Annuler</button><button class="primary-btn" id="saveEditBtn" value="default">Mettre à jour</button></div></form></dialog>
+</body></html>
