@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: vg-rewards-manager
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    plan: free
