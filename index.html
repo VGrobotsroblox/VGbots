@@ -15,6 +15,7 @@
       <div class="nav-label">ESPACE PERSONNEL</div>
       <nav>
         <a class="nav-link active" href="#dashboard">▦ Tableau de bord</a>
+        <a class="nav-link" href="#bots">🤖 Bots assistants</a>
         <a class="nav-link" href="#tasks">☑ Quêtes & tâches</a>
         <a class="nav-link" href="#accounts">◎ Mes comptes</a>
         <a class="nav-link" href="#history">◷ Historique</a>
@@ -29,6 +30,12 @@
         <article class="stat-card"><div class="stat-top"><span>POINTS SUIVIS</span><span class="stat-icon">✧</span></div><strong id="totalPoints">0</strong><small>Total des comptes suivis</small></article>
         <article class="stat-card"><div class="stat-top"><span>TÂCHES DU JOUR</span><span class="stat-icon">☑</span></div><strong id="taskCount">0 / 0</strong><small>Progression de ta checklist</small></article>
         <article class="stat-card"><div class="stat-top"><span>OBJECTIF</span><span class="stat-icon">◈</span></div><strong id="goalValue">13 000</strong><small id="goalProgress">0 % de l'objectif cumulé</small></article>
+      </section>
+      <section class="panel" id="bots">
+        <div class="panel-heading"><div><div class="eyebrow">AUTOMATISATION LOCALE</div><h2>Centre des bots assistants</h2></div><button class="primary-btn" id="startAllBots">▶ Démarrer tous</button></div>
+        <div class="notice"><span>ⓘ</span><p>Ces bots automatisent uniquement l’organisation locale : préparer la checklist, surveiller l’objectif et signaler les tâches en attente. Ils ne réalisent pas de recherches, clics ou quêtes Rewards à ta place.</p></div>
+        <div id="botGrid" class="bot-grid"></div>
+        <div class="bot-log"><strong>Journal des bots</strong><div id="botLog">Les bots sont en pause.</div></div>
       </section>
       <section class="panel" id="tasks">
         <div class="panel-heading"><div><div class="eyebrow">PLANIFICATEUR QUOTIDIEN</div><h2>Quêtes & tâches</h2></div><button class="primary-btn" id="addTaskBtn">＋ Ajouter une tâche</button></div>
