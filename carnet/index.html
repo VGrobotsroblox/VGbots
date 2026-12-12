@@ -4,24 +4,24 @@
 @media(max-width:950px){main{grid-template-columns:repeat(3,1fr)}input[type=search]{order:-1;width:100%}}@media(max-width:700px){main{grid-template-columns:repeat(2,1fr);gap:10px}article{padding:10px}article div{gap:3px;font-size:12px}nav{gap:6px}nav button{padding:9px;font-size:14px}section div{width:100%}h1{width:68%}svg{top:0;height:55%}h3{font-size:16px}article div button{padding:5px}}
 </style>
 <header><b>⚑</b> Le carnet de Théo</header>
-<section><div><h1>Les drapeaux du monde</h1><strong id=count></strong><progress aria-label="Progression" id=bar max=195></progress></div>
+<section><div><h1>Les drapeaux du monde</h1><strong id=count></strong><progress aria-label="Progression" id=bar max=254></progress></div>
 <svg viewBox="0 0 320 195" aria-hidden="true"><g stroke="#192941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(10 160 100)"><rect x="85" y="24" width="157" height="156" rx="10" fill="#3261ed"/><rect x="79" y="18" width="157" height="156" rx="10" fill="white"/><path d="M95 38H68m27 25H68m27 25H68m27 25H68m27 25H68m27 25H68"/><path d="M126 145V48Q150 32 169 44T211 43V99Q188 110 169 99T126 104" fill="#ff6449"/><path d="M169 57l5 11 12 1-9 8 2 12-10-6-11 6 3-12-10-8 13-1" fill="#fff" stroke="none"/></g><g transform="rotate(32 250 100)"><rect x="236" y="28" width="26" height="119" rx="4" fill="#ffa72b"/><path d="M236 147l13 31 13-31Z" fill="#ffdbb0"/><path d="M236 51h26V34q0-12-13-12t-13 12Z" fill="#ff847e"/><path d="M249 64v71m0 33v6"/></g><path d="M32 58l5 13 13 5-13 4-5 14-4-14-14-4 14-5Z" fill="white"/><path d="M272 140l15 7m-23 4 9 15M48 38 37 25m27 7-2-16"/></g></svg></section>
-<nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><input id=q type=search placeholder="Rechercher un pays…" aria-label="Rechercher un pays"></nav>
+<nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav>
 <main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
 <dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
 <script>
-const codes='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ')
-const names=new Intl.DisplayNames('fr',{type:'region'}),nameOf=c=>({PS:'Palestine',VA:'Vatican',CG:'République du Congo',CD:'République démocratique du Congo',MM:'Birmanie'}[c]||names.of(c)),clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')
+const codes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GB-ENG GB-NIR GB-SCT GB-WLS GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ')
+const names=new Intl.DisplayNames('fr',{type:'region'}),nameOf=c=>({'GB-ENG':'Angleterre','GB-NIR':'Irlande du Nord','GB-SCT':'Écosse','GB-WLS':'Pays de Galles',XK:'Kosovo',PS:'Palestine',VA:'Vatican',CG:'République du Congo',CD:'République démocratique du Congo',MM:'Birmanie'}[c]||names.of(c)),clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')
 codes.sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'fr'))
 const done=new Set,buttons=[...document.querySelectorAll('nav button')]
 let mode=0
 function warn(){note.textContent='Sauvegarde indisponible sur ce navigateur'}
 try{for(const c of codes)if(localStorage.getItem('theo-'+c)==='1')done.add(c)}catch{warn()}
-function show(c){country.textContent=big.alt=nameOf(c);big.src=url(c);zoom.showModal();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}
+function show(c){country.textContent=big.alt=nameOf(c);big.src=url(c);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}zoom.showModal()}
 zoom.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
 function url(c){return 'https://flagcdn.com/'+c.toLowerCase()+'.svg'}
 function draw(){
-bar.value=done.size;count.textContent=done.size+' / 195 dessinés · '+(195-done.size)+' restants'
+bar.max=codes.length;bar.value=done.size;count.textContent=done.size+' / '+codes.length+' dessinés · '+(codes.length-done.size)+' restants'
 grid.replaceChildren()
 for(const c of codes){
 if((mode===1&&done.has(c))||(mode===2&&!done.has(c))||!clean(nameOf(c)).includes(clean(q.value)))continue
