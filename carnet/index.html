@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les drapeaux de Théo</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5% 60px;max-width:1320px;background:#faf9f5;color:#192941;font:16px system-ui}header,section,footer,nav,label,article div{display:flex;align-items:center;gap:12px}header{font-weight:850;font-size:21px;padding:24px 0}header b{background:#234fde;color:white;border-radius:12px;padding:6px 11px}section{background:#ffdf80;border:2px solid;border-radius:24px;padding:30px 4%;position:relative;overflow:hidden;box-shadow:0 4px #192941}section div{width:63%;z-index:1}h1{font-size:clamp(29px,4vw,54px);letter-spacing:-.05em;margin:0 0 20px;line-height:1.04}progress{appearance:none;width:100%;height:16px;margin-top:12px;border:2px solid;border-radius:15px;overflow:hidden;background:white}progress::-webkit-progress-bar{background:white}progress::-webkit-progress-value{background:#234fde}progress::-moz-progress-bar{background:#234fde}svg{position:absolute;right:2%;width:32%;height:95%}nav{margin:34px 0 22px;flex-wrap:wrap}button,input{font:inherit;color:inherit;background:white;border:1px solid #d5d8de;padding:10px 16px;border-radius:12px}button,label{cursor:pointer;font-weight:650}button:hover{background:#e8edff}button.active{background:#234fde;color:white;border-color:#234fde}input[type=search]{margin-left:auto;width:300px}main{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}article{background:white;border:1px solid #deded9;box-shadow:0 3px 0 #1929410c;border-radius:18px;padding:16px;min-width:0;display:flex;flex-direction:column}article:has(:checked){background:#e1f8ea;border-color:#36a274}article>button{padding:0;border:none;background:none}img{width:100%;height:clamp(110px,11vw,160px);object-fit:contain;filter:drop-shadow(0 1px 2px #17263e24)}h3{margin:14px 0;flex:1;overflow-wrap:anywhere}article div{justify-content:space-between;font-size:14px;border-top:1px solid #17263e18;padding-top:12px}label{gap:6px}input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#147945}article div button{color:#234fde;border:none;padding:7px;background:#eef2ff}dialog{border:none;background:#101827;color:white;width:100%;height:100%;max-width:none;max-height:none;padding:3vw}dialog[open]{display:flex;flex-direction:column}dialog img{flex:1;min-height:0}footer{justify-content:space-between;margin-bottom:20px}footer button{color:#192941}a{color:inherit}small{display:block;margin-top:30px}
+@media(max-width:950px){main{grid-template-columns:repeat(3,1fr)}input[type=search]{order:-1;width:100%}}@media(max-width:700px){main{grid-template-columns:repeat(2,1fr);gap:10px}article{padding:10px}article div{gap:3px;font-size:12px}nav{gap:6px}nav button{padding:9px;font-size:14px}section div{width:100%}h1{width:68%}svg{top:0;height:55%}h3{font-size:16px}article div button{padding:5px}}
+</style>
+<header><b>⚑</b> Le carnet de Théo</header>
+<section><div><h1>Les drapeaux du monde</h1><strong id=count></strong><progress aria-label="Progression" id=bar max=195></progress></div>
+<svg viewBox="0 0 320 195" aria-hidden="true"><g stroke="#192941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(10 160 100)"><rect x="85" y="24" width="157" height="156" rx="10" fill="#3261ed"/><rect x="79" y="18" width="157" height="156" rx="10" fill="white"/><path d="M95 38H68m27 25H68m27 25H68m27 25H68m27 25H68m27 25H68"/><path d="M126 145V48Q150 32 169 44T211 43V99Q188 110 169 99T126 104" fill="#ff6449"/><path d="M169 57l5 11 12 1-9 8 2 12-10-6-11 6 3-12-10-8 13-1" fill="#fff" stroke="none"/></g><g transform="rotate(32 250 100)"><rect x="236" y="28" width="26" height="119" rx="4" fill="#ffa72b"/><path d="M236 147l13 31 13-31Z" fill="#ffdbb0"/><path d="M236 51h26V34q0-12-13-12t-13 12Z" fill="#ff847e"/><path d="M249 64v71m0 33v6"/></g><path d="M32 58l5 13 13 5-13 4-5 14-4-14-14-4 14-5Z" fill="white"/><path d="M272 140l15 7m-23 4 9 15M48 38 37 25m27 7-2-16"/></g></svg></section>
+<nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><input id=q type=search placeholder="Rechercher un pays…" aria-label="Rechercher un pays"></nav>
+<main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
+<dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
+<script>
+const codes='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ')
+const names=new Intl.DisplayNames('fr',{type:'region'}),nameOf=c=>({PS:'Palestine',VA:'Vatican',CG:'République du Congo',CD:'République démocratique du Congo',MM:'Birmanie'}[c]||names.of(c)),clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')
+codes.sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'fr'))
+const done=new Set,buttons=[...document.querySelectorAll('nav button')]
+let mode=0
+function warn(){note.textContent='Sauvegarde indisponible sur ce navigateur'}
+try{for(const c of codes)if(localStorage.getItem('theo-'+c)==='1')done.add(c)}catch{warn()}
+function show(c){country.textContent=big.alt=nameOf(c);big.src=url(c);zoom.showModal();try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}}
+zoom.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
+function url(c){return 'https://flagcdn.com/'+c.toLowerCase()+'.svg'}
+function draw(){
+bar.value=done.size;count.textContent=done.size+' / 195 dessinés · '+(195-done.size)+' restants'
+grid.replaceChildren()
+for(const c of codes){
+if((mode===1&&done.has(c))||(mode===2&&!done.has(c))||!clean(nameOf(c)).includes(clean(q.value)))continue
+const card=document.createElement('article')
+card.innerHTML='<button aria-label="Agrandir '+nameOf(c)+'"><img loading="lazy" src="'+url(c)+'" alt="'+nameOf(c)+'"></button><h3>'+nameOf(c)+'</h3><div><label><input type=checkbox>Dessiné</label><button>Détail ⛶</button></div>'
+card.querySelectorAll('button').forEach(b=>b.onclick=()=>show(c))
+const box=card.querySelector('input');box.checked=done.has(c);box.onchange=()=>{box.checked?done.add(c):done.delete(c);try{localStorage.setItem('theo-'+c,box.checked?'1':'0')}catch{warn()}draw()}
+grid.append(card)}
+if(!grid.children.length)grid.textContent='Aucun drapeau à afficher.'
+}
+buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';mode=i;b.className='active';draw()})
+q.oninput=draw;draw()
+</script></html>
+
