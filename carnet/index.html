@@ -19,7 +19,7 @@ body{background:#f5f7fb}header{letter-spacing:-.6px}header button{margin-left:au
 <div id=logged hidden><p id=who></p><button id=logout>Déconnexion</button></div>
 <div id=transfer class=row><button id=saveFile>Exporter mes coches</button><button id=loadFile>Importer</button><input id=fileInput type=file accept=".json" hidden></div>
 <aside>Le fichier contient les coches et la poubelle. L’import les ajoute au carnet ouvert.</aside><div role=alert id=err></div></dialog>
-<style>#region{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;cursor:pointer;max-width:100%}#summary{color:#455876;font-size:14px;font-weight:600;margin:0 0 15px}nav{margin-bottom:12px}@media(max-width:950px){#region{width:100%;order:-2}}</style><style>.bin{float:right;padding:6px;border:0;color:#9e3949;background:#fff2f3;border-radius:9px;font-size:13px;margin-left:4px}.bin:hover{background:#ffdade}.bin svg{display:block;width:19px;height:19px;position:static}article h3{line-height:1.55}.bin:not(:has(svg)){float:none;display:block;margin:0 0 6px;color:#116842;background:#e3f7ef}nav button:last-of-type.active{background:#a33547;border-color:#a33547}</style><style>#kind{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;max-width:100%;cursor:pointer}nav input[type=search]{flex:1;min-width:190px}#kindInfo{font-size:14px;color:#51627a;margin:0 0 12px}@media(max-width:950px){#kind{width:100%;order:-3}nav input[type=search]{flex-basis:100%}}</style><nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><button>Poubelle</button><select id=kind aria-label="Catégorie de pays"><option value="">Toutes les catégories</option><option value="main">Pays principaux (195)</option><option value="other">Pays secondaires (59)</option></select><select id=region aria-label="Filtrer par continent"><option value="">Tous les continents</option></select><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav><div id=kindInfo hidden></div>
+<style>#region{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;cursor:pointer;max-width:100%}#summary{color:#455876;font-size:14px;font-weight:600;margin:0 0 15px}nav{margin-bottom:12px}@media(max-width:950px){#region{width:100%;order:-2}}</style><style>.bin{float:right;padding:6px;border:0;color:#9e3949;background:#fff2f3;border-radius:9px;font-size:13px;margin-left:4px}.bin:hover{background:#ffdade}.bin svg{display:block;width:19px;height:19px;position:static}article h3{line-height:1.55}.bin:not(:has(svg)){float:none;display:block;margin:0 0 6px;color:#116842;background:#e3f7ef}nav button:last-of-type.active{background:#a33547;border-color:#a33547}</style><style>#kind{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;max-width:100%;cursor:pointer}nav input[type=search]{flex:1;min-width:190px}#kindInfo{font-size:14px;color:#51627a;margin:0 0 12px}@media(max-width:950px){#kind{width:100%;order:-3}nav input[type=search]{flex-basis:100%}}</style><nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><button>Poubelle</button><select id=kind aria-label="Catégorie de pays"><option value="">Toutes les catégories</option><option value="unique">Un drapeau par pays (195)</option><option value="main">Pays principaux (195)</option><option value="other">Pays secondaires (59)</option></select><select id=region aria-label="Filtrer par continent"><option value="">Tous les continents</option></select><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav><div id=kindInfo hidden></div>
 <div id=summary role=status></div><main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
 <dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script><script>
@@ -76,7 +76,7 @@ function bind(el,c){if(!c){el.attr('fill','#cbd5df');return}el.attr('data-code',
 let points={TV:[179.19,-8.52],'GB-ENG':[-1,52.4],'GB-SCT':[-4,56.9],'GB-WLS':[-3.6,52.3],'GB-NIR':[-6.7,54.6],VA:[12.45,41.9],GI:[-5.35,36.14],MC:[7.42,43.73],SM:[12.45,43.94],GF:[-53,4],GP:[-61.5,16.2],MQ:[-61,14.6],RE:[55.5,-21.1],YT:[45.15,-12.8],AX:[20,60.2],SJ:[16,78],BQ:[-68.3,12.2],UM:[-177.4,28.2],BV:[3.4,-54.4],TK:[-171,-9],PN:[-130,-25],CC:[96.8,-12],CX:[105.6,-10.5],IO:[72,-7],HM:[73.5,-53],BL:[-62.85,17.9],MF:[-63.1,18.1],NF:[168,-29],XK:[20.9,42.6]}
 for(let f of features){let c=iso[f.id]||({'Kosovo':'XK','Somaliland':'SO','N. Cyprus':'CY'})[f.properties.name];bind(g.append('path').attr('d',path(f)),c);if(c&&path.area(f)<24&&!points[c])points[c]=d3.geoCentroid(f)}
 for(let [c,xy] of Object.entries(points)){let [x,y]=projection(xy);bind(g.append('circle').attr('cx',x).attr('cy',y).attr('r',4),c)}
-paint=()=>g.selectAll('[data-code]').attr('fill',function(){return trash.has(this.dataset.code)?'#dadce0':done.has(this.dataset.code)?'#0c996f':'#9eb4d1'})
+paint=()=>g.selectAll('[data-code]').style('pointer-events',function(){return category.value==='unique'&&!primary.has(this.dataset.code)?'none':null}).style('display',function(){return category.value==='unique'&&!primary.has(this.dataset.code)&&this.localName==='circle'?'none':null}).attr('fill',function(){return category.value==='unique'&&!primary.has(this.dataset.code)?'#dadce0':trash.has(this.dataset.code)?'#dadce0':done.has(this.dataset.code)?'#0c996f':'#9eb4d1'})
 paint()
 }catch(e){ready=false;world.textContent='Carte indisponible. Clique sur Carte du monde pour réessayer.'}}
 
@@ -101,14 +101,16 @@ button.innerHTML=inside?'↩ Restaurer':'<svg aria-hidden="true" viewBox="0 0 24
 button.onclick=()=>{inside?trash.delete(c):trash.add(c);persist(c);draw()}
 return button}
 function draw(){
-const active=codes.filter(c=>!trash.has(c)),total=active.length,n=active.filter(c=>done.has(c)).length
-buttons[3].textContent='Poubelle ('+trash.size+')'
+const unique=category.value==='unique',scope=unique?[...primary]:codes
+for(const opt of continent.options){if(opt.value){const size=regions[opt.value].filter(c=>!unique||primary.has(c)).length;opt.hidden=!size;opt.textContent=opt.value+' ('+size+')';if(!size&&opt.selected)continent.value=''}}
+const active=scope.filter(c=>!trash.has(c)),total=active.length,n=active.filter(c=>done.has(c)).length
+buttons[3].textContent='Poubelle ('+scope.filter(c=>trash.has(c)).length+')'
 const info=document.getElementById('kindInfo')
 info.hidden=!category.value
-info.textContent=category.value==='main'?'193 États membres de l’ONU, Palestine et Vatican, y compris les micro-États.':'Autres drapeaux du carnet, dont les territoires, les nations constitutives et les États à reconnaissance limitée.'
-const area=(regions[continent.value]||codes).filter(c=>trash.has(c)===(mode===3)&&(!category.value||primary.has(c)===(category.value==='main')))
+info.textContent=unique?'Un seul dessin par État. Les territoires ne sont pas comptés séparément. Les coches sont communes à toutes les catégories.':category.value==='main'?'193 États membres de l’ONU, Palestine et Vatican, y compris les micro-États.':'Autres drapeaux du carnet, dont les territoires, les nations constitutives et les États à reconnaissance limitée.'
+const area=(regions[continent.value]||codes).filter(c=>trash.has(c)===(mode===3)&&(!category.value||primary.has(c)===(unique||category.value==='main')))
 
-paint();if(selected)selectCountry(selected);pct.textContent=Math.round(100*n/(total||1))+' %';bar.max=total||1;bar.value=n;count.textContent=n+' / '+total+' dessinés · '+(total-n)+' restants'
+if(unique&&selected&&!primary.has(selected)){selected='';pick.replaceChildren()}paint();if(selected)selectCountry(selected);pct.textContent=Math.round(100*n/(total||1))+' %';bar.max=total||1;bar.value=n;count.textContent=n+' / '+total+' dessinés · '+(total-n)+' restants'
 grid.replaceChildren()
 for(const c of codes){
 if(!area.includes(c))continue
@@ -124,7 +126,7 @@ const totalShown=grid.children.length
 document.getElementById('summary').textContent=(continent.value||'Monde')+' · '+area.filter(c=>done.has(c)).length+' / '+area.length+' dessinés · '+totalShown+(totalShown===1?' résultat':' résultats')
 if(!grid.children.length)grid.textContent='Aucun drapeau à afficher.'
 }
-buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';if(i===3||mode===3){q.value='';continent.value='';category.value=''}mode=i;b.className='active';draw()})
+buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';if(i===3||mode===3){q.value='';continent.value='';if(category.value!=='unique')category.value=''}mode=i;b.className='active';draw()})
 q.oninput=draw;refresh()
 </script></html>
 
