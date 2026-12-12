@@ -1,27 +1,89 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Les drapeaux de Théo</title>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Carnet de drapeau</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:0 5% 60px;max-width:1320px;background:#faf9f5;color:#192941;font:16px system-ui}header,section,footer,nav,label,article div{display:flex;align-items:center;gap:12px}header{font-weight:850;font-size:21px;padding:24px 0}header b{background:#234fde;color:white;border-radius:12px;padding:6px 11px}section{background:#ffdf80;border:2px solid;border-radius:24px;padding:30px 4%;position:relative;overflow:hidden;box-shadow:0 4px #192941}section div{width:63%;z-index:1}h1{font-size:clamp(29px,4vw,54px);letter-spacing:-.05em;margin:0 0 20px;line-height:1.04}progress{appearance:none;width:100%;height:16px;margin-top:12px;border:2px solid;border-radius:15px;overflow:hidden;background:white}progress::-webkit-progress-bar{background:white}progress::-webkit-progress-value{background:#234fde}progress::-moz-progress-bar{background:#234fde}svg{position:absolute;right:2%;width:32%;height:95%}nav{margin:34px 0 22px;flex-wrap:wrap}button,input{font:inherit;color:inherit;background:white;border:1px solid #d5d8de;padding:10px 16px;border-radius:12px}button,label{cursor:pointer;font-weight:650}button:hover{background:#e8edff}button.active{background:#234fde;color:white;border-color:#234fde}input[type=search]{margin-left:auto;width:300px}main{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}article{background:white;border:1px solid #deded9;box-shadow:0 3px 0 #1929410c;border-radius:18px;padding:16px;min-width:0;display:flex;flex-direction:column}article:has(:checked){background:#e1f8ea;border-color:#36a274}article>button{padding:0;border:none;background:none}img{width:100%;height:clamp(110px,11vw,160px);object-fit:contain;filter:drop-shadow(0 1px 2px #17263e24)}h3{margin:14px 0;flex:1;overflow-wrap:anywhere}article div{justify-content:space-between;font-size:14px;border-top:1px solid #17263e18;padding-top:12px}label{gap:6px}input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#147945}article div button{color:#234fde;border:none;padding:7px;background:#eef2ff}dialog{border:none;background:#101827;color:white;width:100%;height:100%;max-width:none;max-height:none;padding:3vw}dialog[open]{display:flex;flex-direction:column}dialog img{flex:1;min-height:0}footer{justify-content:space-between;margin-bottom:20px}footer button{color:#192941}a{color:inherit}small{display:block;margin-top:30px}
 @media(max-width:950px){main{grid-template-columns:repeat(3,1fr)}input[type=search]{order:-1;width:100%}}@media(max-width:700px){main{grid-template-columns:repeat(2,1fr);gap:10px}article{padding:10px}article div{gap:3px;font-size:12px}nav{gap:6px}nav button{padding:9px;font-size:14px}section div{width:100%}h1{width:68%}svg{top:0;height:55%}h3{font-size:16px}article div button{padding:5px}}
 </style>
-<header><b>⚑</b> Le carnet de Théo</header>
-<section><div><h1>Les drapeaux du monde</h1><strong id=count></strong><progress aria-label="Progression" id=bar max=254></progress></div>
+<style>
+body{background:#f5f7fb}header{letter-spacing:-.6px}header button{margin-left:auto;font-size:14px;font-weight:650}section{border:0;box-shadow:none;background:#ffdf89}progress{height:13px;border:0}article{transition:.18s;border-color:#e0e5ef;box-shadow:0 4px 12px #24304d08}article:hover{transform:translateY(-2px);box-shadow:0 6px 16px #22387714}article img{height:clamp(90px,10vw,145px)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row button{font-size:14px}#tools{margin:22px 0 0}#tools button{background:transparent;border:0}#tools .active{background:#192941;color:white}nav{margin:16px 0}#panel{background:white;border-radius:20px;padding:20px;margin-top:14px}#world{background:#eef6ff;border-radius:16px;overflow:hidden;margin:12px 0;position:relative}#world svg{position:static;width:100%;height:auto;display:block}#world path,#world circle{cursor:pointer;stroke:white;stroke-width:.7;vector-effect:non-scaling-stroke}#world :is(path,circle):hover{stroke:#192941;stroke-width:1.6}#account{width:min(94vw,420px);height:auto;padding:26px;background:white;color:#192941;border-radius:20px}#account::backdrop{background:#12234588}#account input:not([type=checkbox]){width:100%;margin-bottom:12px}#account p,aside{font-size:14px;color:#51627a}#account h2{margin:0}#err{color:#ae2930}#status{margin-left:auto;font-size:13px;color:#47715e}#pick{padding-top:6px}#pick img{width:45px;height:30px}button:focus-visible{outline:3px solid orange}#transfer{margin-top:22px}#transfer button{font-size:13px}#pct{float:right} @media(max-width:650px){header{font-size:17px;gap:7px}header button{padding:9px}#status{width:100%}#panel{padding:10px}#pct{display:none}section strong{font-size:14px}nav button{padding:8px}article div{flex-wrap:wrap}}
+</style>
+<header><b>⚑</b> Carnet de drapeau<button id=profile>Mon compte</button></header>
+<section><div><h1>Les drapeaux du monde</h1><b id=pct></b><strong id=count></strong><progress aria-label="Progression" id=bar max=254></progress></div>
 <svg viewBox="0 0 320 195" aria-hidden="true"><g stroke="#192941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><g transform="rotate(10 160 100)"><rect x="85" y="24" width="157" height="156" rx="10" fill="#3261ed"/><rect x="79" y="18" width="157" height="156" rx="10" fill="white"/><path d="M95 38H68m27 25H68m27 25H68m27 25H68m27 25H68m27 25H68"/><path d="M126 145V48Q150 32 169 44T211 43V99Q188 110 169 99T126 104" fill="#ff6449"/><path d="M169 57l5 11 12 1-9 8 2 12-10-6-11 6 3-12-10-8 13-1" fill="#fff" stroke="none"/></g><g transform="rotate(32 250 100)"><rect x="236" y="28" width="26" height="119" rx="4" fill="#ffa72b"/><path d="M236 147l13 31 13-31Z" fill="#ffdbb0"/><path d="M236 51h26V34q0-12-13-12t-13 12Z" fill="#ff847e"/><path d="M249 64v71m0 33v6"/></g><path d="M32 58l5 13 13 5-13 4-5 14-4-14-14-4 14-5Z" fill="white"/><path d="M272 140l15 7m-23 4 9 15M48 38 37 25m27 7-2-16"/></g></svg></section>
+<div class=row id=tools><button id=listBtn class=active>▦ Galerie</button><button id=mapBtn>◎ Carte du monde</button><span id=status></span></div>
+<div id=panel hidden><div class=row><strong style="color:#087858">● Dessiné</strong><strong style="color:#637b9b">● À dessiner</strong><button style="margin-left:auto" id=plus aria-label="Zoom avant">+</button><button id=minus aria-label="Zoom arrière">−</button><button id=resetMap>Recentrer</button></div><div id=world>Chargement de la carte…</div><aside>Choisis un pays sur la carte ou retrouve une petite île dans la galerie ci-dessous.</aside><div id=pick class=row></div><small>Fond de carte · Natural Earth</small></div>
+<dialog id=account><div class=row><h2>Mon compte</h2><button style="margin-left:auto" onclick="account.close()" aria-label="Fermer">✕</button></div>
+<form id=login><p>Compte local sur ce navigateur. Si tu effaces les données du site, le compte sera perdu. Pense à exporter tes coches.</p>
+<input id=nick placeholder="Pseudo" aria-label="Pseudo" required maxlength=32 autocomplete=username><input id=pw type=password required placeholder="Mot de passe" aria-label="Mot de passe" autocomplete=current-password maxlength=128>
+<label id=copyLabel style="font-size:14px;margin-bottom:12px"><input type=checkbox id=copyGuest>Copier les coches du mode invité</label>
+<div class=row><button class=active id=submitBtn>Connexion</button><button type=button id=switchBtn>Créer un compte</button></div></form>
+<div id=logged hidden><p id=who></p><button id=logout>Déconnexion</button></div>
+<div id=transfer class=row><button id=saveFile>Exporter mes coches</button><button id=loadFile>Importer</button><input id=fileInput type=file accept=".json" hidden></div>
+<aside>Le fichier contient uniquement les coches. L’import les ajoute au carnet ouvert.</aside><div role=alert id=err></div></dialog>
 <nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav>
 <main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
 <dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
-<script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script><script>
 const codes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GB-ENG GB-NIR GB-SCT GB-WLS GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ')
 const names=new Intl.DisplayNames('fr',{type:'region'}),nameOf=c=>({'GB-ENG':'Angleterre','GB-NIR':'Irlande du Nord','GB-SCT':'Écosse','GB-WLS':'Pays de Galles',XK:'Kosovo',PS:'Palestine',VA:'Vatican',CG:'République du Congo',CD:'République démocratique du Congo',MM:'Birmanie'}[c]||names.of(c)),clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z]/g,'')
 codes.sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'fr'))
 const done=new Set,buttons=[...document.querySelectorAll('nav button')]
 let mode=0
 function warn(){note.textContent='Sauvegarde indisponible sur ce navigateur'}
-try{for(const c of codes)if(localStorage.getItem('theo-'+c)==='1')done.add(c)}catch{warn()}
+let user='',key=null,salt,creating=false,queue=Promise.resolve()
+const enc=new TextEncoder(),random=n=>crypto.getRandomValues(new Uint8Array(n)),prefix='carnet-v1-'
+function guest(){done.clear();try{for(const c of codes)if(localStorage.getItem('theo-'+c)==='1')done.add(c)}catch{warn()}}
+guest()
+async function derive(password,s){let base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:new Uint8Array(s),iterations:600000},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function write(u,k,s,values){
+let iv=random(12),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(values)))
+localStorage.setItem(prefix+u,JSON.stringify({salt:s,iv:[...iv],data:[...new Uint8Array(data)]}))}
+function persist(c){
+if(!user){persist(c);return}
+let args=[user,key,salt,[...done]]
+queue=queue.then(()=>write(...args)).catch(()=>{warn();alert('Sauvegarde impossible. Exporte tes coches avant de quitter.')})}
+function refresh(){profile.textContent=user||'Mon compte';document.querySelector('#status').textContent=(user||'Invité')+' · Sur cet appareil';login.hidden=!!user;logged.hidden=!user;who.textContent='Connecté sur cet appareil avec le pseudo '+user;selected="";pick.replaceChildren();q.value='';buttons[0].click()}
+function toggle(v){creating=v;submitBtn.textContent=v?'Créer mon compte':'Connexion';switchBtn.textContent=v?'Déjà inscrit ?':'Créer un compte';copyLabel.style.display=v&&done.size?'flex':'none';pw.placeholder=v?'Mot de passe (8 caractères minimum)':'Mot de passe';pw.autocomplete=v?'new-password':'current-password';err.textContent=''}
+profile.onclick=()=>{toggle(false);account.showModal()}
+account.onclose=()=>login.reset()
+switchBtn.onclick=()=>toggle(!creating)
+login.onsubmit=async e=>{e.preventDefault();let u=nick.value.trim().toLowerCase().normalize('NFC'),p=pw.value,v=creating
+submitBtn.disabled=switchBtn.disabled=true
+try{if(!u)throw Error('Choisis un pseudo.');let raw=localStorage.getItem(prefix+u),values,k,s
+if(v){if(raw)throw Error('Pseudo déjà utilisé sur cet appareil.');if(p.length<8)throw Error('Utilise au moins 8 caractères.');s=[...random(16)];values=copyGuest.checked?[...done]:[];k=await derive(p,s);await write(u,k,s,values)}
+else{try{let r=JSON.parse(raw);s=r.salt;k=await derive(p,s);values=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(r.iv)},k,new Uint8Array(r.data))))}catch{throw Error('Pseudo ou mot de passe incorrect sur ce navigateur.')}}
+user=u;key=k;salt=s;done.clear();values.forEach(c=>done.add(c));account.close();refresh()
+}catch(x){err.textContent=x.message}finally{submitBtn.disabled=switchBtn.disabled=false}}
+logout.onclick=async()=>{await queue;user='';key=null;guest();account.close();refresh()}
+saveFile.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({drapeaux:[...done]})],{type:'application/json'}));a.download='mes-drapeaux.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+loadFile.onclick=()=>fileInput.click()
+fileInput.onchange=async()=>{try{let f=fileInput.files[0];if(f.size>100000)throw Error();let a=JSON.parse(await f.text()).drapeaux;if(!Array.isArray(a)||!a.every(c=>codes.includes(c)))throw Error();for(let c of a){done.add(c);if(!user)persist(c)}if(user)persist();refresh();account.close()}catch{err.textContent='Fichier de coches invalide.'}fileInput.value=''}
+let paint=()=>{},selected=''
+const iso={"100":"BG","104":"MM","108":"BI","112":"BY","116":"KH","120":"CM","124":"CA","132":"CV","136":"KY","140":"CF","144":"LK","148":"TD","152":"CL","156":"CN","158":"TW","162":"CX","166":"CC","170":"CO","174":"KM","175":"YT","178":"CG","180":"CD","184":"CK","188":"CR","191":"HR","192":"CU","196":"CY","203":"CZ","204":"BJ","208":"DK","212":"DM","214":"DO","218":"EC","222":"SV","226":"GQ","231":"ET","232":"ER","233":"EE","234":"FO","238":"FK","239":"GS","242":"FJ","246":"FI","248":"AX","250":"FR","254":"GF","258":"PF","260":"TF","262":"DJ","266":"GA","268":"GE","270":"GM","275":"PS","276":"DE","288":"GH","292":"GI","296":"KI","300":"GR","304":"GL","308":"GD","312":"GP","316":"GU","320":"GT","324":"GN","328":"GY","332":"HT","334":"HM","336":"VA","340":"HN","344":"HK","348":"HU","352":"IS","356":"IN","360":"ID","364":"IR","368":"IQ","372":"IE","376":"IL","380":"IT","384":"CI","388":"JM","392":"JP","398":"KZ","400":"JO","404":"KE","408":"KP","410":"KR","414":"KW","417":"KG","418":"LA","422":"LB","426":"LS","428":"LV","430":"LR","434":"LY","438":"LI","440":"LT","442":"LU","446":"MO","450":"MG","454":"MW","458":"MY","462":"MV","466":"ML","470":"MT","474":"MQ","478":"MR","480":"MU","484":"MX","492":"MC","496":"MN","498":"MD","499":"ME","500":"MS","504":"MA","508":"MZ","512":"OM","516":"NA","520":"NR","524":"NP","528":"NL","531":"CW","533":"AW","534":"SX","535":"BQ","540":"NC","548":"VU","554":"NZ","558":"NI","562":"NE","566":"NG","570":"NU","574":"NF","578":"NO","580":"MP","581":"UM","583":"FM","584":"MH","585":"PW","586":"PK","591":"PA","598":"PG","600":"PY","604":"PE","608":"PH","612":"PN","616":"PL","620":"PT","624":"GW","626":"TL","630":"PR","634":"QA","638":"RE","642":"RO","643":"RU","646":"RW","652":"BL","654":"SH","659":"KN","660":"AI","662":"LC","663":"MF","666":"PM","670":"VC","674":"SM","678":"ST","682":"SA","686":"SN","688":"RS","690":"SC","694":"SL","702":"SG","703":"SK","704":"VN","705":"SI","706":"SO","710":"ZA","716":"ZW","724":"ES","728":"SS","729":"SD","732":"EH","740":"SR","744":"SJ","748":"SZ","752":"SE","756":"CH","760":"SY","762":"TJ","764":"TH","768":"TG","772":"TK","776":"TO","780":"TT","784":"AE","788":"TN","792":"TR","795":"TM","796":"TC","798":"TV","800":"UG","804":"UA","807":"MK","818":"EG","826":"GB","831":"GG","832":"JE","833":"IM","834":"TZ","840":"US","850":"VI","854":"BF","858":"UY","860":"UZ","862":"VE","876":"WF","882":"WS","887":"YE","894":"ZM","020":"AD","004":"AF","028":"AG","008":"AL","051":"AM","024":"AO","010":"AQ","032":"AR","016":"AS","040":"AT","036":"AU","031":"AZ","070":"BA","052":"BB","050":"BD","056":"BE","048":"BH","060":"BM","096":"BN","068":"BO","076":"BR","044":"BS","064":"BT","074":"BV","072":"BW","084":"BZ","012":"DZ","ENG":"GB-ENG","NIR":"GB-NIR","SCT":"GB-SCT","WLS":"GB-WLS","086":"IO","090":"SB","092":"VG","XK":"XK"}
+function selectCountry(c){selected=c;pick.innerHTML='<img alt="" src="'+url(c)+'"><strong>'+nameOf(c)+'</strong><label><input type=checkbox>Dessiné</label><button>Détail ⛶</button>';let b=pick.querySelector('input');b.checked=done.has(c);b.onchange=()=>{b.checked?done.add(c):done.delete(c);persist(c);draw()};pick.querySelector('button').onclick=()=>show(c)}
+let ready=false
+listBtn.onclick=()=>{panel.hidden=true;listBtn.className='active';mapBtn.className=''}
+mapBtn.onclick=async()=>{panel.hidden=false;listBtn.className='';mapBtn.className='active';if(ready)return;ready=true
+try{
+let data=await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')).json()
+let features=topojson.feature(data,data.objects.countries).features
+let projection=d3.geoEqualEarth().fitExtent([[10,10],[990,515]],{type:'Sphere'}),path=d3.geoPath(projection)
+world.replaceChildren()
+let svg=d3.select(world).append('svg').attr('viewBox','0 0 1000 525'),g=svg.append('g')
+let z=d3.zoom().scaleExtent([1,60]).translateExtent([[0,0],[1000,525]]).on('zoom',e=>{g.attr('transform',e.transform);g.selectAll('circle').attr('r',4/Math.sqrt(e.transform.k))})
+svg.call(z);plus.onclick=()=>svg.call(z.scaleBy,1.6);minus.onclick=()=>svg.call(z.scaleBy,.625);resetMap.onclick=()=>svg.call(z.transform,d3.zoomIdentity)
+function bind(el,c){if(!c){el.attr('fill','#cbd5df');return}el.attr('data-code',c).on('click',()=>selectCountry(c));el.append('title').text(nameOf(c))}
+let points={'GB-ENG':[-1,52.4],'GB-SCT':[-4,56.9],'GB-WLS':[-3.6,52.3],'GB-NIR':[-6.7,54.6],VA:[12.45,41.9],GI:[-5.35,36.14],MC:[7.42,43.73],SM:[12.45,43.94],GF:[-53,4],GP:[-61.5,16.2],MQ:[-61,14.6],RE:[55.5,-21.1],YT:[45.15,-12.8],AX:[20,60.2],SJ:[16,78],BQ:[-68.3,12.2],UM:[-177.4,28.2],BV:[3.4,-54.4],TK:[-171,-9],PN:[-130,-25],CC:[96.8,-12],CX:[105.6,-10.5],IO:[72,-7],HM:[73.5,-53],BL:[-62.85,17.9],MF:[-63.1,18.1],NF:[168,-29],XK:[20.9,42.6]}
+for(let f of features){let c=iso[f.id]||({'Kosovo':'XK','Somaliland':'SO','N. Cyprus':'CY'})[f.properties.name];bind(g.append('path').attr('d',path(f)),c);if(c&&path.area(f)<24&&!points[c])points[c]=d3.geoCentroid(f)}
+for(let [c,xy] of Object.entries(points)){let [x,y]=projection(xy);bind(g.append('circle').attr('cx',x).attr('cy',y).attr('r',4),c)}
+paint=()=>g.selectAll('[data-code]').attr('fill',function(){return done.has(this.dataset.code)?'#0c996f':'#9eb4d1'})
+paint()
+}catch(e){ready=false;world.textContent='Carte indisponible. Clique sur Carte du monde pour réessayer.'}}
+
 function show(c){country.textContent=big.alt=nameOf(c);big.src=url(c);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}zoom.showModal()}
 zoom.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
 function url(c){return 'https://flagcdn.com/'+c.toLowerCase()+'.svg'}
 function draw(){
-bar.max=codes.length;bar.value=done.size;count.textContent=done.size+' / '+codes.length+' dessinés · '+(codes.length-done.size)+' restants'
+paint();if(selected)selectCountry(selected);pct.textContent=Math.round(100*done.size/codes.length)+" %";bar.max=codes.length;bar.value=done.size;count.textContent=done.size+' / '+codes.length+' dessinés · '+(codes.length-done.size)+' restants'
 grid.replaceChildren()
 for(const c of codes){
 if((mode===1&&done.has(c))||(mode===2&&!done.has(c))||!clean(nameOf(c)).includes(clean(q.value)))continue
@@ -33,6 +95,6 @@ grid.append(card)}
 if(!grid.children.length)grid.textContent='Aucun drapeau à afficher.'
 }
 buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';mode=i;b.className='active';draw()})
-q.oninput=draw;draw()
+q.oninput=draw;refresh()
 </script></html>
 
