@@ -19,7 +19,7 @@ body{background:#f5f7fb}header{letter-spacing:-.6px}header button{margin-left:au
 <div id=logged hidden><p id=who></p><button id=logout>Déconnexion</button></div>
 <div id=transfer class=row><button id=saveFile>Exporter mes coches</button><button id=loadFile>Importer</button><input id=fileInput type=file accept=".json" hidden></div>
 <aside>Le fichier contient les coches et la poubelle. L’import les ajoute au carnet ouvert.</aside><div role=alert id=err></div></dialog>
-<style>#region{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;cursor:pointer;max-width:100%}#summary{color:#455876;font-size:14px;font-weight:600;margin:0 0 15px}nav{margin-bottom:12px}@media(max-width:950px){#region{width:100%;order:-2}}</style><style>.bin{float:right;padding:6px;border:0;color:#9e3949;background:#fff2f3;border-radius:9px;font-size:13px;margin-left:4px}.bin:hover{background:#ffdade}.bin svg{display:block;width:19px;height:19px;position:static}article h3{line-height:1.55}.bin:not(:has(svg)){float:none;display:block;margin:0 0 6px;color:#116842;background:#e3f7ef}nav button:last-of-type.active{background:#a33547;border-color:#a33547}</style><nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><button>Poubelle</button><select id=region aria-label="Filtrer par continent"><option value="">Tous les continents</option></select><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav>
+<style>#region{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;cursor:pointer;max-width:100%}#summary{color:#455876;font-size:14px;font-weight:600;margin:0 0 15px}nav{margin-bottom:12px}@media(max-width:950px){#region{width:100%;order:-2}}</style><style>.bin{float:right;padding:6px;border:0;color:#9e3949;background:#fff2f3;border-radius:9px;font-size:13px;margin-left:4px}.bin:hover{background:#ffdade}.bin svg{display:block;width:19px;height:19px;position:static}article h3{line-height:1.55}.bin:not(:has(svg)){float:none;display:block;margin:0 0 6px;color:#116842;background:#e3f7ef}nav button:last-of-type.active{background:#a33547;border-color:#a33547}</style><style>#kind{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;max-width:100%;cursor:pointer}nav input[type=search]{flex:1;min-width:190px}#kindInfo{font-size:14px;color:#51627a;margin:0 0 12px}@media(max-width:950px){#kind{width:100%;order:-3}nav input[type=search]{flex-basis:100%}}</style><nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><button>Poubelle</button><select id=kind aria-label="Catégorie de pays"><option value="">Toutes les catégories</option><option value="main">Pays principaux (195)</option><option value="other">Pays secondaires (59)</option></select><select id=region aria-label="Filtrer par continent"><option value="">Tous les continents</option></select><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav><div id=kindInfo hidden></div>
 <div id=summary role=status></div><main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
 <dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script><script>
@@ -89,6 +89,8 @@ for(const [title,items] of Object.entries(regions)){
 regions[title]=items.split(' ')
 continent.add(new Option(title+' ('+regions[title].length+')',title))
 }
+const category=document.getElementById('kind'),primary=new Set('AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' '))
+category.onchange=draw
 continent.onchange=draw
 function binButton(c){
 const button=document.createElement('button'),inside=trash.has(c)
@@ -101,7 +103,10 @@ return button}
 function draw(){
 const active=codes.filter(c=>!trash.has(c)),total=active.length,n=active.filter(c=>done.has(c)).length
 buttons[3].textContent='Poubelle ('+trash.size+')'
-const area=(regions[continent.value]||codes).filter(c=>trash.has(c)===(mode===3))
+const info=document.getElementById('kindInfo')
+info.hidden=!category.value
+info.textContent=category.value==='main'?'193 États membres de l’ONU, Palestine et Vatican, y compris les micro-États.':'Autres drapeaux du carnet, dont les territoires, les nations constitutives et les États à reconnaissance limitée.'
+const area=(regions[continent.value]||codes).filter(c=>trash.has(c)===(mode===3)&&(!category.value||primary.has(c)===(category.value==='main')))
 
 paint();if(selected)selectCountry(selected);pct.textContent=Math.round(100*n/(total||1))+' %';bar.max=total||1;bar.value=n;count.textContent=n+' / '+total+' dessinés · '+(total-n)+' restants'
 grid.replaceChildren()
@@ -119,7 +124,7 @@ const totalShown=grid.children.length
 document.getElementById('summary').textContent=(continent.value||'Monde')+' · '+area.filter(c=>done.has(c)).length+' / '+area.length+' dessinés · '+totalShown+(totalShown===1?' résultat':' résultats')
 if(!grid.children.length)grid.textContent='Aucun drapeau à afficher.'
 }
-buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';if(i===3||mode===3){q.value='';continent.value=''}mode=i;b.className='active';draw()})
+buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';if(i===3||mode===3){q.value='';continent.value='';category.value=''}mode=i;b.className='active';draw()})
 q.oninput=draw;refresh()
 </script></html>
 
