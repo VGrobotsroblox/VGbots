@@ -19,8 +19,8 @@ body{background:#f5f7fb}header{letter-spacing:-.6px}header button{margin-left:au
 <div id=logged hidden><p id=who></p><button id=logout>Déconnexion</button></div>
 <div id=transfer class=row><button id=saveFile>Exporter mes coches</button><button id=loadFile>Importer</button><input id=fileInput type=file accept=".json" hidden></div>
 <aside>Le fichier contient uniquement les coches. L’import les ajoute au carnet ouvert.</aside><div role=alert id=err></div></dialog>
-<nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav>
-<main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
+<style>#region{font:600 15px system-ui;color:#192941;border:1px solid #ccd5e5;border-radius:12px;padding:11px 14px;background:white;cursor:pointer;max-width:100%}#summary{color:#455876;font-size:14px;font-weight:600;margin:0 0 15px}nav{margin-bottom:12px}@media(max-width:950px){#region{width:100%;order:-2}}</style><nav><button class=active>Tous</button><button>À dessiner</button><button>Dessinés</button><select id=region aria-label="Filtrer par continent"><option value="">Tous les continents</option></select><input id=q type=search placeholder="Pays ou territoire…" aria-label="Pays ou territoire"></nav>
+<div id=summary role=status></div><main id=grid></main><small>Drapeaux fournis par <a href="https://flagpedia.net">Flagpedia</a> · <span id=note>Progression enregistrée sur ce navigateur</span></small>
 <dialog id=zoom><footer><strong id=country></strong><button onclick="zoom.close()">Fermer ✕</button></footer><img id=big></dialog>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script><script>
 const codes='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GB-ENG GB-NIR GB-SCT GB-WLS GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW'.split(' ')
@@ -82,16 +82,28 @@ paint()
 function show(c){country.textContent=big.alt=nameOf(c);big.src=url(c);try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch{}zoom.showModal()}
 zoom.onclose=()=>{if(document.fullscreenElement)document.exitFullscreen()}
 function url(c){return 'https://flagcdn.com/'+c.toLowerCase()+'.svg'}
+const regions={"Europe":"AD AL AT AX BA BE BG BY CH CZ DE DK EE ES FI FO FR GB GB-ENG GB-NIR GB-SCT GB-WLS GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK","Asie":"AE AF AM AZ BD BH BN BT CN CY GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE","Afrique":"AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW IO KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TF TG TN TZ UG YT ZA ZM ZW","Amérique du Nord":"AG AI AW BB BL BM BQ BS BZ CA CR CU CW DM DO GD GL GP GT HN HT JM KN KY LC MF MQ MS MX NI PA PM PR SV SX TC TT US VC VG VI","Amérique du Sud":"AR BO BR CL CO EC FK GF GY PE PY SR UY VE","Océanie":"AS AU CC CK CX FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS","Antarctique":"AQ BV GS HM"}
+const continent=document.getElementById('region')
+for(const [title,items] of Object.entries(regions)){
+regions[title]=items.split(' ')
+continent.add(new Option(title+' ('+regions[title].length+')',title))
+}
+continent.onchange=draw
 function draw(){
+const area=regions[continent.value]||codes
+
 paint();if(selected)selectCountry(selected);pct.textContent=Math.round(100*done.size/codes.length)+" %";bar.max=codes.length;bar.value=done.size;count.textContent=done.size+' / '+codes.length+' dessinés · '+(codes.length-done.size)+' restants'
 grid.replaceChildren()
 for(const c of codes){
+if(!area.includes(c))continue
 if((mode===1&&done.has(c))||(mode===2&&!done.has(c))||!clean(nameOf(c)).includes(clean(q.value)))continue
 const card=document.createElement('article')
 card.innerHTML='<button aria-label="Agrandir '+nameOf(c)+'"><img loading="lazy" src="'+url(c)+'" alt="'+nameOf(c)+'"></button><h3>'+nameOf(c)+'</h3><div><label><input type=checkbox>Dessiné</label><button>Détail ⛶</button></div>'
 card.querySelectorAll('button').forEach(b=>b.onclick=()=>show(c))
 const box=card.querySelector('input');box.checked=done.has(c);box.onchange=()=>{box.checked?done.add(c):done.delete(c);try{localStorage.setItem('theo-'+c,box.checked?'1':'0')}catch{warn()}draw()}
 grid.append(card)}
+const totalShown=grid.children.length
+document.getElementById('summary').textContent=(continent.value||'Monde')+' · '+area.filter(c=>done.has(c)).length+' / '+area.length+' dessinés · '+totalShown+(totalShown===1?' résultat':' résultats')
 if(!grid.children.length)grid.textContent='Aucun drapeau à afficher.'
 }
 buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].className='';mode=i;b.className='active';draw()})
